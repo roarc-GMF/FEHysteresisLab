@@ -1,4 +1,8 @@
-# FEHysteresisLab 1.0
+# FEHysteresisLab 1.0.0
+
+[![DOI](https://zenodo.org/badge/github/1489205046.svg)](https://doi.org/10.5281/zenodo.24990347)
+
+FEHysteresisLab is an open-source desktop application written in Python (PySide6) for the analysis of ferroelectric polarization–field (P–E) and current density–field (J–E) hysteresis loops. It extracts single-period loops from time-domain records, computes the switching current by numerical differentiation, separates conductive, dielectric and offset background contributions, fits switching-current peaks with uncertainty estimates, and derives remanent polarization, coercive field, switched charge, energy density and efficiency. A guided review workflow, saved projects and series comparison against frequency, voltage, cycling or user-defined markers support reproducible analysis of large measurement sets. Developed at the Grupo de Materiais Ferroicos, Universidade Federal de São Carlos (UFSCar), Brazil.
 
 1. Install 64-bit Python 3.12 or 3.13 (3.10–3.14 work) and open the FEHysteresisLab folder in VS Code.
 2. In the VS Code terminal, run `python install_environment.py` once. On Windows, use `py -3.12` in place of `python` if needed.
