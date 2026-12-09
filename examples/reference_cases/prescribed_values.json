@@ -1,0 +1,139 @@
+{
+  "description": "HysteresisLab 1.0 synthetic reference cases. File paths are relative to the examples directory.",
+  "columns": [
+    "time_s",
+    "electric_field_V_per_m",
+    "polarization_C_per_m2"
+  ],
+  "charge_column_definition": "Total electrode charge per unit area (D), including switching, dielectric displacement and integrated conduction.",
+  "sampling": {
+    "waveform": "symmetric triangular, starting at negative peak and rising",
+    "cycles": 4,
+    "intervals_per_cycle": 6000,
+    "include_final_endpoint": true
+  },
+  "epsilon_0_F_per_m": 8.8541878128e-12,
+  "branch_convention": "Components specify the increasing-field branch. On the decreasing-field branch the centers and signed switched charges reverse. Each Gaussian is normalized over the applied field interval.",
+  "reference_cases": [
+    {
+      "file": "reference_cases/raw_data/RC_parallel_1Mohm_22pF_7kHz.dat",
+      "example_id": 1,
+      "case": "parallel_RC",
+      "frequency_Hz": 7000.0,
+      "area_m2": 1e-06,
+      "thickness_m": 0.001,
+      "R_ohm": 1000000.0,
+      "C_F": 2.2e-11,
+      "E_peak_V_per_m": 5000.0,
+      "epsilon_r": 2484.699948220642,
+      "sigma_S_per_m": 0.001,
+      "peaks_per_branch": 0
+    },
+    {
+      "file": "reference_cases/raw_data/FE_single_peak.dat",
+      "example_id": 2,
+      "case": "single_peak",
+      "frequency_Hz": 10.0,
+      "area_m2": 1e-05,
+      "thickness_m": 0.0005,
+      "E_peak_V_per_m": 3000000.0,
+      "epsilon_r": 10000.0,
+      "sigma_S_per_m": 2e-06,
+      "peaks_per_branch": 1,
+      "C_background_F": 1.77083756256e-09,
+      "positive_branch_components": [
+        {
+          "delta_P_C_per_m2": 0.4,
+          "center_V_per_m": 800000.0,
+          "sigma_V_per_m": 180000.0,
+          "FWHM_V_per_m": 423867.6081055709
+        }
+      ],
+      "copies": [
+        "noise/raw_data/FE_single_peak.dat"
+      ]
+    },
+    {
+      "file": "reference_cases/raw_data/FE_two_peaks.dat",
+      "example_id": 3,
+      "case": "two_peaks",
+      "frequency_Hz": 10.0,
+      "area_m2": 1e-05,
+      "thickness_m": 0.0005,
+      "E_peak_V_per_m": 3000000.0,
+      "epsilon_r": 10000.0,
+      "sigma_S_per_m": 2e-06,
+      "peaks_per_branch": 2,
+      "C_background_F": 1.77083756256e-09,
+      "positive_branch_components": [
+        {
+          "delta_P_C_per_m2": 0.24,
+          "center_V_per_m": 600000.0,
+          "sigma_V_per_m": 130000.0,
+          "FWHM_V_per_m": 306126.6058540234
+        },
+        {
+          "delta_P_C_per_m2": 0.16,
+          "center_V_per_m": 1400000.0,
+          "sigma_V_per_m": 160000.0,
+          "FWHM_V_per_m": 376771.2072049519
+        }
+      ]
+    },
+    {
+      "file": "reference_cases/raw_data/FE_nonlinear_background.dat",
+      "example_id": 4,
+      "case": "nonlinear_background",
+      "frequency_Hz": 10.0,
+      "area_m2": 1e-05,
+      "thickness_m": 0.0005,
+      "E_peak_V_per_m": 3000000.0,
+      "epsilon_r": 10000.0,
+      "sigma_S_per_m": 2e-06,
+      "peaks_per_branch": 1,
+      "C_background_F": 1.77083756256e-09,
+      "positive_branch_components": [
+        {
+          "delta_P_C_per_m2": 0.4,
+          "center_V_per_m": 800000.0,
+          "sigma_V_per_m": 180000.0,
+          "FWHM_V_per_m": 423867.6081055709
+        }
+      ],
+      "dielectric_alpha": 0.4,
+      "cubic_current_at_Emax_A_per_m2": 12.0,
+      "dielectric_model": "Differential relative permittivity: epsilon_r(E) = epsilon_r * (1 + dielectric_alpha * (E/E_peak)^2).",
+      "conduction_model": "J_g(E) = sigma * E + cubic_current_at_Emax_A_per_m2 * (E/E_peak)^3."
+    }
+  ],
+  "noise_series": {
+    "source": "reference_cases/raw_data/FE_single_peak.dat",
+    "seed": 20261116,
+    "bit_generator": "PCG64",
+    "description": "One Gaussian draw, normalized to unit RMS over the full record, is reused at all levels. RMS fractions refer to the clean switching-current peak before filtering. Current-density noise is integrated by the trapezoid rule, starting from zero charge offset, without drift removal or forced closure.",
+    "reference_peak_A_per_m2": 106.38460810704872,
+    "levels": [
+      {
+        "file": "noise/raw_data/FE_single_peak_noise_05pct.dat",
+        "rms_fraction": 0.05,
+        "reference_rms_A_per_m2": 5.319230405352436
+      },
+      {
+        "file": "noise/raw_data/FE_single_peak_noise_10pct.dat",
+        "rms_fraction": 0.1,
+        "reference_rms_A_per_m2": 10.638460810704872
+      },
+      {
+        "file": "noise/raw_data/FE_single_peak_noise_20pct.dat",
+        "rms_fraction": 0.2,
+        "reference_rms_A_per_m2": 21.276921621409745
+      },
+      {
+        "file": "noise/raw_data/FE_single_peak_noise_30pct.dat",
+        "rms_fraction": 0.3,
+        "reference_rms_A_per_m2": 31.91538243211462
+      }
+    ]
+  },
+  "derived_values_note": "For the published inputs, epsilon_r and sigma_S_per_m for the RC case, C_background_F, FWHM_V_per_m and reference peak/RMS currents are derived values. The generator computes the waveforms from R and C (RC), component widths and charges (FE), and the selected RMS fractions (noise)."
+}

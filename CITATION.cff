@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software release and report its version."
+type: software
+title: "FEHysteresisLab: Publication Edition for ferroelectric P–E and J–E analysis"
+version: "1.0"
+date-released: 2026-12-08
+authors:
+  - family-names: "Rodrigues de Carvalho"
+    given-names: "Rodrigo Ambrosio"
+license: MIT
